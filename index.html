@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10152b"><meta name="description" content="Tu centro de operaciones para Proyecto 2027">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>Proyecto 2027</title>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">TEMPORADA 2027</div><h1>PLAYER <span>01</span></h1></div>
+  <button id="installBtn" class="small-btn" hidden>＋ Instalar</button>
+</header>
+<main>
+<section class="hero panel">
+  <div class="hero-line"><span class="tag">● SISTEMA ACTIVO</span><span id="todayLabel" class="muted"></span></div>
+  <p class="muted compact">TU PROGRESO</p>
+  <div class="level-row"><div><div class="level" id="levelName">Nivel 1</div><div class="muted" id="xpText">0 / 100 XP para subir</div></div><div class="level-icon">⚡</div></div>
+  <div class="progress"><div id="xpBar"></div></div>
+  <div class="stats">
+    <div><b id="xpTotal">0</b><small>XP TOTAL</small></div>
+    <div><b id="missionCount">0</b><small>MISIONES HECHAS</small></div>
+    <div><b id="streak">0</b><small>DÍAS ACTIVOS</small></div>
+  </div>
+</section>
+<nav class="tabs" aria-label="Secciones">
+<button class="tab active" data-tab="home">⌂ Inicio</button><button class="tab" data-tab="missions">⚔ Misiones</button><button class="tab" data-tab="study">📚 ICFES</button><button class="tab" data-tab="stats">▤ Progreso</button>
+</nav>
+<section id="home" class="view active">
+  <div class="section-head"><div><div class="eyebrow">CENTRO DE MANDO</div><h2>Panel principal</h2></div><span class="pill">PLAYER 01</span></div>
+  <div class="grid2">
+    <article class="mini panel"><span>📚</span><small>ICFES hoy</small><strong id="studyToday">0 min</strong><em>Meta final: 180 min</em></article>
+    <article class="mini panel"><span>🤝</span><small>Horas sociales</small><strong id="socialTotal">0 / 80 h</strong><em id="socialLeft">80 h pendientes</em></article>
+  </div>
+  <div class="section-head"><h2>Misiones de hoy</h2><button class="text-btn" data-go="missions">Ver todas →</button></div>
+  <div id="todayMissions" class="stack"></div>
+  <div class="section-head"><h2>Horario base</h2><span class="muted tiny">Lunes a viernes</span></div>
+  <article class="panel schedule">
+    <div><b>05:00</b><span>Despertar</span></div><div><b>05:50–11:45</b><span>Colegio</span></div>
+    <div><b>12:45</b><span>Bloque ICFES (ajustable)</span></div><div><b>14:00–17:00</b><span>SENA · martes y jueves</span></div>
+    <div><b>16:00–18:00</b><span>Gimnasio · lunes, miércoles y viernes</span></div>
+    <div><b>Después del SENA</b><span>Casa, preparación y gimnasio · martes y jueves</span></div>
+  </article>
+  <p class="note">El horario es una referencia editable, no una obligación rígida. Protege tu descanso y ajusta los bloques a tus clases y traslados.</p>
+</section>
+<section id="missions" class="view">
+  <div class="section-head"><div><div class="eyebrow">OBJETIVOS Y RETOS</div><h2>Misiones</h2></div><button id="addMission" class="primary">＋ Nueva</button></div>
+  <div class="filters"><button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="pending">Pendientes</button><button class="filter" data-filter="done">Completadas</button></div>
+  <div id="missionList" class="stack"></div>
+</section>
+<section id="study" class="view">
+  <div class="section-head"><div><div class="eyebrow">ACADEMIA</div><h2>Registro ICFES</h2></div><span class="pill">Meta final 3 h/día</span></div>
+  <article class="panel">
+    <div class="section-head"><h3>Registrar sesión</h3><span class="muted tiny">Guarda tu avance</span></div>
+    <form id="studyForm" class="form-grid">
+      <label>Materia<select id="subject"><option>Matemáticas</option><option>Ciencias Naturales</option><option>Inglés</option><option>Lectura Crítica</option><option>Sociales y Ciudadanas</option></select></label>
+      <label>Minutos estudiados<input id="minutes" type="number" min="1" max="600" placeholder="Ej. 50" required></label>
+      <label>Preguntas realizadas<input id="questions" type="number" min="0" placeholder="Ej. 20"></label>
+      <label>Respuestas correctas<input id="correct" type="number" min="0" placeholder="Ej. 14"></label>
+      <label class="wide">¿Qué aprendiste o qué debes repasar?<textarea id="reflection" rows="2" placeholder="Anota errores, conceptos o dudas..."></textarea></label>
+      <button class="primary wide" type="submit">Guardar sesión · +XP</button>
+    </form>
+  </article>
+  <div class="grid2">
+    <article class="mini panel"><small>Tiempo acumulado</small><strong id="studyTotal">0 h</strong></article>
+    <article class="mini panel"><small>Sesiones registradas</small><strong id="studySessions">0</strong></article>
+  </div>
+  <h3 class="subhead">Historial reciente</h3><div id="studyHistory" class="stack"></div>
+</section>
+<section id="stats" class="view">
+  <div class="section-head"><div><div class="eyebrow">ANÁLISIS DEL JUGADOR</div><h2>Progreso</h2></div></div>
+  <div class="grid2">
+    <article class="mini panel"><small>Misiones completadas</small><strong id="statMissions">0</strong></article>
+    <article class="mini panel"><small>XP acumulada</small><strong id="statXP">0</strong></article>
+    <article class="mini panel"><small>Horas ICFES</small><strong id="statStudy">0 h</strong></article>
+    <article class="mini panel"><small>Horas sociales</small><strong id="statSocial">0 h</strong></article>
+  </div>
+  <article class="panel">
+    <h3>Horas sociales · 80 horas</h3>
+    <div class="progress"><div id="socialBar"></div></div>
+    <p id="socialProgress" class="muted">0 de 80 horas completadas</p>
+    <form id="socialForm" class="form-grid">
+      <label>Horas realizadas<input id="socialHours" type="number" min="0.25" max="80" step="0.25" placeholder="Ej. 2" required></label>
+      <label>Fecha<input id="socialDate" type="date" required></label>
+      <label class="wide">Actividad / lugar<input id="socialNote" placeholder="Describe brevemente la actividad"></label>
+      <button class="primary wide">Registrar horas</button>
+    </form>
+    <div id="socialHistory" class="stack"></div>
+  </article>
+  <article class="panel">
+    <h3>Respaldo de datos</h3><p class="muted">Tus avances se guardan en este dispositivo. Exporta una copia de vez en cuando.</p>
+    <div class="button-row"><button id="exportBtn" class="secondary">Exportar respaldo</button><label class="secondary file-label">Importar respaldo<input id="importFile" type="file" accept="application/json" hidden></label></div>
+    <button id="resetBtn" class="danger-outline">Borrar todos los datos</button>
+  </article>
+</section>
+</main>
+<footer>PROYECTO 2027 <span>·</span> HECHO PARA AVANZAR A TU RITMO</footer>
+<dialog id="missionDialog"><form method="dialog" id="missionForm"><div class="section-head"><h2>Nueva misión</h2><button class="icon-btn" value="cancel" aria-label="Cerrar">✕</button></div><label>Nombre<input id="missionTitle" maxlength="70" required placeholder="Ej. Repasar fracciones"></label><label>Área<select id="missionArea"><option>ICFES</option><option>Universidad</option><option>Economía</option><option>Programación</option><option>Negocio</option><option>Gimnasio</option><option>Fútbol</option><option>Responsabilidades</option></select></label><label>XP al completarla<select id="missionXP"><option value="10">10 XP</option><option value="15" selected>15 XP</option><option value="20">20 XP</option><option value="25">25 XP</option></select></label><button class="primary" type="submit">Crear misión</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
